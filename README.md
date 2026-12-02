@@ -1,5 +1,9 @@
 # FTP Sürücü
 
+[**macOS için indir (Apple Silicon ve Intel)**](https://github.com/ridvanozkan70/FTPSurucu/releases/download/v1.1.0-preview.1/FTPSurucu-1.1.0-preview.1-macOS-universal.zip) · [Sürüm notları](https://github.com/ridvanozkan70/FTPSurucu/releases/tag/v1.1.0-preview.1)
+
+Bu ön sürüm Apple noter onayı bekliyor.
+
 FTP ve FTPS sunucularını macOS Finder’da disk olarak bağlayan ücretsiz ve açık kaynaklı bir uygulama. Açık ve kapalı FTPS (explicit ve implicit) desteklenir.
 
 ## Kurulum ve kullanım
