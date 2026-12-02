@@ -5,7 +5,7 @@ FTP ve FTPS sunucularını macOS Finder’da disk olarak bağlayan ücretsiz ve 
 ## Kurulum ve kullanım
 
 - macOS 14 veya üzeri, Apple Silicon ya da Intel.
-- Derleme için Xcode veya Xcode Command Line Tools gerekir. Bu sürüm çalışma sırasında `/usr/bin/python3` kullanır ve Python 3.10 veya üzerini gerektirir.
+- Derleme için Xcode veya Xcode Command Line Tools gerekir. Hazır paket de Xcode Command Line Tools ile sağlanan `/usr/bin/python3` (3.9 veya üzeri) kullanır.
 - Kaynaktan derlemek için proje dizininde `./mac/build.sh` çalıştır. Çıktı `dist/FTP Sürücü.app` olur.
 - Uygulamada **Yeni Bağlantı** ile sunucu ayarlarını gir, **Dene** ile kontrol et ve **Kaydet ve Bağla** ile Finder’da aç.
 
@@ -30,6 +30,6 @@ Kaynak depoya kullanıcı bağlantı kayıtları, loglar, şifreli dışa aktar�
 
 ## English
 
-FTP Sürücü is a free, open-source macOS application for mounting FTP and FTPS servers in Finder. It supports macOS 14 and later. Build from source with `./mac/build.sh`, then open `dist/FTP Sürücü.app`. The build uses Xcode tools and the app uses `/usr/bin/python3` (Python 3.10 or later). Run `./ftp-surucu selftest --mount` to verify the local FTP-to-Finder workflow. Passwords are stored in Keychain and are omitted from bulk exports by default.
+FTP Sürücü is a free, open-source macOS application for mounting FTP and FTPS servers in Finder. It supports macOS 14 and later. Build from source with `./mac/build.sh`, then open `dist/FTP Sürücü.app`. The build uses Xcode tools and the app uses `/usr/bin/python3` (Python 3.9 or later), supplied by Xcode Command Line Tools. Run `./ftp-surucu selftest --mount` to verify the local FTP-to-Finder workflow. Passwords are stored in Keychain and are omitted from bulk exports by default.
 
 [MIT License](LICENSE)

@@ -16,6 +16,7 @@ trap 'rm -rf "$stage"' EXIT
 bundle="$stage/FTP Sürücü.app"
 mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources/ftpsurucu"
 cp "$root/mac/Info.plist" "$bundle/Contents/Info.plist"
+cp "$root/LICENSE" "$bundle/Contents/Resources/LICENSE"
 cp "$root/ftpsurucu/"*.py "$bundle/Contents/Resources/ftpsurucu/"
 
 sdk="$(xcrun --sdk macosx --show-sdk-path)"
