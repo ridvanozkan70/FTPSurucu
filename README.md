@@ -1,0 +1,35 @@
+# FTP Sürücü
+
+FTP ve FTPS sunucularını macOS Finder’da disk olarak bağlayan ücretsiz ve açık kaynaklı bir uygulama. Açık ve kapalı FTPS (explicit ve implicit) desteklenir.
+
+## Kurulum ve kullanım
+
+- macOS 14 veya üzeri, Apple Silicon ya da Intel.
+- Derleme için Xcode veya Xcode Command Line Tools gerekir. Bu sürüm çalışma sırasında `/usr/bin/python3` kullanır ve Python 3.10 veya üzerini gerektirir.
+- Kaynaktan derlemek için proje dizininde `./mac/build.sh` çalıştır. Çıktı `dist/FTP Sürücü.app` olur.
+- Uygulamada **Yeni Bağlantı** ile sunucu ayarlarını gir, **Dene** ile kontrol et ve **Kaydet ve Bağla** ile Finder’da aç.
+
+## Parolalar ve bağlantılar
+
+Parolalar macOS Anahtar Zinciri’nde saklanır. Önceki sürümün kayıtları uygulama açıldığında taşınır. macOS parola erişimi sorarsa tek seferlik izin için **İzin Ver** seçeneğini kullan. Toplu dışa aktarım şifreleri varsayılan olarak dışarıda bırakır. **Göster** etkinse metin ve kaydedilen dosyalar şifreleri açık biçimde içerebilir.
+
+Finder köprüsü yalnızca `127.0.0.1` üzerinde çalışır ve her bağlama için ayrı bir kimlik bilgisi kullanır. Uzak sunucuya şifreli bağlantı için FTPS ve sertifika doğrulaması kullan. Düz FTP, ağ üzerinden parolayı ve dosyaları şifresiz aktarır.
+
+İsteğe bağlı terminal paneli (`./ftp-surucu panel`) yalnızca yerel bağlantı kabul eder ve her çalıştırmada yeni bir oturum anahtarı kullanır.
+
+## Geliştirme ve yayın
+
+```sh
+./ftp-surucu selftest
+./ftp-surucu selftest --mount
+```
+
+İkinci komut yerel test sunucusunu macOS’a bağlar ve dosya okuma ile yazmayı doğrular. Derleme betiği iki mimariyi tek uygulamada paketler ve yerel deneme için ad hoc imza kullanır. Genel dağıtımda `FTPSURUCU_SIGN_IDENTITY` ile Developer ID Application kimliğini belirt. Paketi [Apple’ın noter onayı](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) sonrasında ZIP olarak GitHub Releases’a ekle.
+
+Kaynak depoya kullanıcı bağlantı kayıtları, loglar, şifreli dışa aktarım dosyaları veya derlenmiş paket eklenmez. İndirilebilir paketi yayınlamadan önce temiz bir Intel Mac ve Apple Silicon Mac üzerinde kurulum ile Finder bağlantısını dene.
+
+## English
+
+FTP Sürücü is a free, open-source macOS application for mounting FTP and FTPS servers in Finder. It supports macOS 14 and later. Build from source with `./mac/build.sh`, then open `dist/FTP Sürücü.app`. The build uses Xcode tools and the app uses `/usr/bin/python3` (Python 3.10 or later). Run `./ftp-surucu selftest --mount` to verify the local FTP-to-Finder workflow. Passwords are stored in Keychain and are omitted from bulk exports by default.
+
+[MIT License](LICENSE)
